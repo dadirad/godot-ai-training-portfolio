@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bqo3oadonoyqw"]
+
+[ext_resource type="Script" uid="uid://dnffev355wb2a" path="res://npc_patrol.gd" id="1_fj7yv"]
+[ext_resource type="Script" uid="uid://clje0n3dt1anw" path="res://detection_zone.gd" id="2_tlwt5"]
+[ext_resource type="Script" uid="uid://chi66rcj618qe" path="res://waypoint_1.gd" id="3_036b0"]
+[ext_resource type="Script" uid="uid://bhj0ijqxsv7oq" path="res://waypoint_2.gd" id="4_dwbse"]
+[ext_resource type="Script" uid="uid://dyr73cayek52m" path="res://waypoint_3.gd" id="5_pkg7o"]
+[ext_resource type="Script" uid="uid://iiknlv0ovgp6" path="res://player.gd" id="6_dwbse"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aqk2v"]
+size = Vector2(20, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_036b0"]
+data = PackedVector3Array(10, 0, 10, -10, 0, 10, 10, 0, -10, -10, 0, 10, -10, 0, -10, 10, 0, -10)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_036b0"]
+agent_height = 1.0
+agent_radius = 0.3
+agent_max_climb = 0.1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pkg7o"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gbfbk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ioo17"]
+radius = 8.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_036b0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gbfbk"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_036b0"]
+ground_bottom_color = Color(0.2, 0.49411765, 0.27450982, 1)
+
+[sub_resource type="Sky" id="Sky_dwbse"]
+sky_material = SubResource("ProceduralSkyMaterial_036b0")
+
+[sub_resource type="Environment" id="Environment_pkg7o"]
+background_mode = 2
+sky = SubResource("Sky_dwbse")
+
+[node name="World" type="Node3D" unique_id=188588646]
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2062860571]
+mesh = SubResource("PlaneMesh_aqk2v")
+surface_material_override/0 = SubResource("StandardMaterial3D_036b0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=973630030]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=17870804]
+shape = SubResource("ConcavePolygonShape3D_036b0")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1228269853]
+navigation_mesh = SubResource("NavigationMesh_036b0")
+
+[node name="NPC" type="CharacterBody3D" parent="." unique_id=217957565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_fj7yv")
+waypoints = Array[NodePath]([NodePath("../Waypoint1"), NodePath("../Waypoint2"), NodePath("../Waypoint3")])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC" unique_id=718484913]
+shape = SubResource("CapsuleShape3D_pkg7o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NPC" unique_id=160178365]
+mesh = SubResource("CapsuleMesh_gbfbk")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="NPC" unique_id=449002915]
+
+[node name="DetectionZone" type="Area3D" parent="NPC" unique_id=915950760]
+script = ExtResource("2_tlwt5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC/DetectionZone" unique_id=27414220]
+shape = SubResource("SphereShape3D_ioo17")
+
+[node name="StateLabel" type="Label3D" parent="NPC" unique_id=874326379]
+
+[node name="Waypoint1" type="Node3D" parent="." unique_id=831285259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.358, 0.1, -8.093516)
+script = ExtResource("3_036b0")
+
+[node name="Waypoint2" type="Node3D" parent="." unique_id=1765647211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5.9377813)
+script = ExtResource("4_dwbse")
+
+[node name="Waypoint3" type="Node3D" parent="." unique_id=1718330987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0298557, 0.1, 0)
+script = ExtResource("5_pkg7o")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=611737681 groups=["Player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 7)
+script = ExtResource("6_dwbse")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=771444427]
+shape = SubResource("CapsuleShape3D_036b0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1560551219]
+mesh = SubResource("SphereMesh_gbfbk")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=48001150]
+transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0, 30, 20)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1862149174]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=720317911]
+environment = SubResource("Environment_pkg7o")
